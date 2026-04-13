@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f0f0f, #1a001f);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar {
+            background: #121212;
+            box-shadow: 0 0 10px rgba(255, 0, 100, 0.2);
+        }
+
+        .navbar-brand {
+            color: #ff0055 !important;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #bbb !important;
+        }
+
+        .nav-link:hover {
+            color: #ff0055 !important;
+        }
+
+        .card {
+            background: #121212;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(128, 0, 255, 0.2);
+            color: white;
+        }
+
+        .btn-custom {
+            background: linear-gradient(45deg, #ff0055, #8000ff);
+            border: none;
+            color: white;
+        }
+
+        .btn-custom:hover {
+            opacity: 0.9;
+        }
+
+        button.nav-link:hover {
+            color: #ff0055 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔝 Navbar -->
+    <nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="#">🎬 Tu13Dekh</a>
+
+        <div class="ms-auto">
+            <a class="nav-link d-inline" href="/search/">Add Movie</a>
+            <a class="nav-link d-inline" href="/watchlist/">Watchlist</a>
+            <form action="/logout/" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="nav-link d-inline bg-transparent border-0 p-0 text-light">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- 🏠 Main Content -->
+    <div class="container mt-5">
+
+        <h2 class="text-light mb-4">Welcome, {{ user.username }} 👋</h2>
+
+        <div class="row">
+
+            <!-- Add Movie Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card p-4 text-center">
+                    <h4>➕ Add Movie</h4>
+                    <p>Add a movie to your collection</p>
+                    <a href="/search/" class="btn btn-custom">Go</a>
+                </div>
+            </div>
+
+            <!-- Watchlist Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card p-4 text-center">
+                    <h4>🎥 Watchlist</h4>
+                    <p>See movies you want to watch</p>
+                    <a href="/watchlist/" class="btn btn-custom">View</a>
+                </div>
+            </div>
+
+            <!-- Watched Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card p-4 text-center">
+                    <h4>✅ Watched</h4>
+                    <p>Movies you already watched</p>
+                    <a href="/watched/" class="btn btn-custom">View</a>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-white p-4 text-center">
+                <h5>🤖 AI Recommendations</h5>
+                <p>Get suggestions based on your mood</p>
+
+                <a href="/recommend/" class="btn btn-custom w-100">
+                    Try Now
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

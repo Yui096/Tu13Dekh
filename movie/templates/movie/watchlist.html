@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Watchlist</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f0f0f, #1a001f);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #121212;
+            box-shadow: 0 0 10px rgba(255, 0, 100, 0.2);
+        }
+
+        .navbar-brand {
+            color: #ff0055 !important;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #bbb !important;
+        }
+
+        .nav-link:hover {
+            color: #ff0055 !important;
+        }
+
+        .card {
+            background: #121212;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(128, 0, 255, 0.2);
+            text-align: center;
+        }
+
+        img {
+            border-radius: 10px;
+        }
+
+        .btn-remove {
+            background: #ff0055;
+            border: none;
+            color: white;
+        }
+
+        .btn-watched {
+            background: #28a745;
+            border: none;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔝 Navbar -->
+<nav class="navbar navbar-expand-lg px-4">
+    <a class="navbar-brand" href="/">🎬 Tu13Dekh</a>
+
+    <div class="ms-auto">
+        <a class="nav-link d-inline" href="/search/">Search</a>
+        <a class="nav-link d-inline" href="/watchlist/">Watchlist</a>
+        <a class="nav-link d-inline" href="/watched/">Watched</a>
+
+        <form action="/logout/" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="nav-link d-inline bg-transparent border-0 text-light">
+                Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+<!-- 🧱 Content -->
+<div class="container mt-5">
+
+    <h2 class="mb-4">Your Watchlist 🎬</h2>
+
+    <div class="row">
+
+        {% for movie in movies %}
+        <div class="col-md-3 mb-4">
+            <div class="card p-3">
+
+                {% if movie.poster %}
+                    <img src="{{ movie.poster }}" class="img-fluid mb-2">
+                {% endif %}
+
+                <h5>{{ movie.title }}</h5>
+
+                <!-- ✅ Remove -->
+                <form method="POST" action="/remove/">
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{ movie.id }}">
+                    <button class="btn btn-remove btn-sm w-100 mt-2">
+                        Remove
+                    </button>
+                </form>
+
+                <!-- ✅ Mark as Watched -->
+                <form method="POST" action="/change-status/">
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{ movie.id }}">
+                    <input type="hidden" name="status" value="watched">
+
+                    <button class="btn btn-watched btn-sm w-100 mt-2">
+                        Mark as Watched
+                    </button>
+                </form>
+
+            </div>
+        </div>
+        {% empty %}
+            <p>No movies in your watchlist yet.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

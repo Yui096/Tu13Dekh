@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Recommendations</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0f0f, #1a001f);
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-box {
+            width: 100%;
+            max-width: 600px;
+            background: #121212;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(128, 0, 255, 0.3);
+            z-index: 10;
+            position: relative;
+        }
+
+        h2 {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .btn-custom {
+            background: linear-gradient(45deg, #ff0055, #8000ff);
+            border: none;
+            color: white;
+        }
+
+        .list-group-item {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            margin-bottom: 5px;
+            border-radius: 8px;
+        }
+
+        input {
+            background: #1a1a1a !important;
+            color: white !important;
+            border: none !important;
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-box text-center">
+
+    <!-- TITLE -->
+    <h2>🎬 AI Movie Recommendation</h2>
+
+    <!-- FORM -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <input 
+            type="text" 
+            name="mood" 
+            placeholder="Enter your mood (happy, sad, thriller...)" 
+            class="form-control mb-3"
+            required
+        >
+
+        <button class="btn btn-custom w-100">
+            Get Recommendations
+        </button>
+    </form>
+
+    <!-- RESULTS -->
+    {% if movie_list %}
+    <div class="mt-4 text-start">
+
+        <h5>Suggestions:</h5>
+
+        <ul class="list-group mt-3">
+            {% for movie in movie_list %}
+                <li class="list-group-item">
+                    {{ movie }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
